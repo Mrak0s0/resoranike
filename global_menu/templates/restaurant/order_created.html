@@ -1,0 +1,11 @@
+{% extends 'restaurant/base.html' %}
+
+{% block title %}Заказ оформлен — Ресторан{% endblock %}
+
+{% block content %}
+<div class="alert alert-success p-4">
+    <h4 class="alert-heading">Спасибо за заказ №{{ order.id }}!</h4>
+    <p>Статус: <strong>{{ order.get_status_display }}</strong>. Сумма: <strong>{{ order.total_price }} грн</strong>.</p>
+    <a href="{% url 'menu' %}" class="btn btn-success btn-sm">Вернуться в меню</a>
+</div>
+{% endblock %}

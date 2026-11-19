@@ -1,0 +1,35 @@
+{% extends 'restaurant/base.html' %}
+
+{% block title %}{{ dish.name }} — Ресторан{% endblock %}
+
+{% block content %}
+<a href="{% url 'menu' %}" class="btn btn-link ps-0 mb-3">&larr; Назад в меню</a>
+
+<div class="row g-4">
+    <div class="col-md-5">
+        {% if dish.image %}
+            <img src="{{ dish.image.url }}" class="img-fluid rounded" alt="{{ dish.name }}">
+        {% endif %}
+    </div>
+    <div class="col-md-7">
+        <span class="text-muted">{{ dish.category.name }}</span>
+        <h1>{{ dish.name }}</h1>
+        <p class="fs-4 fw-bold text-primary">{{ dish.price }} грн</p>
+        <p>{{ dish.description }}</p>
+        <ul class="list-unstyled text-muted small">
+            {% if dish.weight %}<li>Вес: {{ dish.weight }} г</li>{% endif %}
+            {% if dish.calories %}<li>Калорийность: {{ dish.calories }} ккал</li>{% endif %}
+        </ul>
+
+        {% if dish.is_available %}
+            <form method="post" action="{% url 'cart_add' dish.id %}" class="d-flex gap-2 mt-3" style="max-width: 260px;">
+                {% csrf_token %}
+                <input type="number" name="quantity" value="1" min="1" class="form-control">
+                <button type="submit" class="btn btn-primary">Добавить в корзину</button>
+            </form>
+        {% else %}
+            <div class="alert alert-secondary mt-3">Временно недоступно</div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

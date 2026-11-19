@@ -1,0 +1,58 @@
+{% extends 'restaurant/base.html' %}
+
+{% block title %}Главная — Ресторан{% endblock %}
+
+{% block content %}
+<div class="p-5 mb-5 rounded-4 position-relative overflow-hidden"
+     style="background: radial-gradient(circle at top right, rgba(212, 163, 89, 0.16), transparent 55%), #15171c; border: 1px solid rgba(212, 163, 89, 0.25);">
+    <span class="text-uppercase small fw-semibold" style="color: #d4a359; letter-spacing: 0.15em;">Авторская кухня &amp; бар</span>
+    <h1 class="display-4 fw-bold mt-2 mb-3">Вкус, к которому хочется возвращаться</h1>
+    <p class="col-md-7 fs-5 text-muted mb-4">Огонь, локальные продукты, продуманная винная карта и уютные столики в полумраке основного зала.</p>
+    <div class="d-flex flex-wrap gap-3">
+        <a class="btn btn-primary btn-lg px-4" href="{% url 'menu' %}">Открыть меню</a>
+        <a class="btn btn-outline-secondary btn-lg px-4" href="{% url 'reservation_create' %}">Забронировать столик</a>
+    </div>
+</div>
+
+<h2 class="mb-3">От шефа</h2>
+<div class="row row-cols-1 row-cols-md-3 g-4 mb-5">
+    {% for dish in chef_specials %}
+        <div class="col">
+            <div class="card h-100">
+                {% if dish.image %}
+                    <img src="{{ dish.image.url }}" class="card-img-top" alt="{{ dish.name }}" style="height: 200px; object-fit: cover;">
+                {% endif %}
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">{{ dish.name }}</h5>
+                    <p class="card-text text-muted small">{{ dish.description|truncatewords:15 }}</p>
+                    <div class="mt-auto d-flex justify-content-between align-items-center">
+                        <span class="fw-bold">{{ dish.price }} грн</span>
+                        <a href="{% url 'dish_detail' dish.slug %}" class="btn btn-sm btn-outline-primary">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <p class="text-muted">Специальных предложений пока нет.</p>
+    {% endfor %}
+</div>
+
+<h2 class="mb-3">Отзывы гостей</h2>
+<div class="row row-cols-1 row-cols-md-2 g-3">
+    {% for review in reviews %}
+        <div class="col">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <strong>{{ review.user.username }}</strong>
+                        <span class="badge bg-success">{{ review.rating }} / 5</span>
+                    </div>
+                    <p class="mt-2 mb-0">{{ review.text }}</p>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <p class="text-muted">Опубликованных отзывов пока нет.</p>
+    {% endfor %}
+</div>
+{% endblock %}

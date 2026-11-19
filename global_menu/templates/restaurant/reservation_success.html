@@ -1,0 +1,11 @@
+{% extends 'restaurant/base.html' %}
+
+{% block title %}Бронь принята — Ресторан{% endblock %}
+
+{% block content %}
+<div class="alert alert-success p-4">
+    <h4 class="alert-heading">Заявка на бронирование отправлена!</h4>
+    <p>Мы свяжемся с вами для подтверждения деталей.</p>
+    <a href="{% url 'home' %}" class="btn btn-success btn-sm">На главную</a>
+</div>
+{% endblock %}

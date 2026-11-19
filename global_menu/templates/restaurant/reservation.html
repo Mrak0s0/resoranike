@@ -1,0 +1,31 @@
+{% extends 'restaurant/base.html' %}
+
+{% block title %}Бронирование столика — Ресторан{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Бронирование столика</h1>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <form method="post" class="card card-body">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Забронировать</button>
+        </form>
+    </div>
+    <div class="col-md-6">
+        <div class="card card-body bg-light">
+            <h5>Доступные столики</h5>
+            <ul class="list-group list-group-flush bg-transparent">
+                {% for table in tables %}
+                    <li class="list-group-item bg-transparent px-0">
+                        Столик №{{ table.number }} — {{ table.seats }} мест ({{ table.get_location_display }})
+                    </li>
+                {% empty %}
+                    <li class="list-group-item bg-transparent px-0 text-muted">Список столиков пуст.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

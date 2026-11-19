@@ -1,0 +1,12 @@
+{% extends 'restaurant/base.html' %}
+
+{% block title %}Оставить отзыв — Ресторан{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Оставить отзыв</h1>
+<form method="post" class="card card-body" style="max-width: 600px;">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Отправить</button>
+</form>
+{% endblock %}
