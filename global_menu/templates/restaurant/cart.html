@@ -1,18 +1,18 @@
 {% extends 'restaurant/base.html' %}
 
-{% block title %}Корзина — Ресторан{% endblock %}
+{% block title %}Кошик — Ресторан{% endblock %}
 
 {% block content %}
-<h1 class="mb-4">Корзина</h1>
+<h1 class="mb-4">Кошик</h1>
 
 {% if cart|length > 0 %}
     <table class="table align-middle">
         <thead>
             <tr>
-                <th>Блюдо</th>
-                <th>Цена</th>
-                <th>Количество</th>
-                <th>Сумма</th>
+                <th>Страва</th>
+                <th>Ціна</th>
+                <th>Кількість</th>
+                <th>Сума</th>
                 <th></th>
             </tr>
         </thead>
@@ -26,7 +26,7 @@
                             {% csrf_token %}
                             <input type="hidden" name="override" value="True">
                             <input type="number" name="quantity" value="{{ item.quantity }}" min="1" class="form-control form-control-sm" style="width: 70px;">
-                            <button type="submit" class="btn btn-sm btn-outline-secondary">Обновить</button>
+                            <button type="submit" class="btn btn-sm btn-outline-secondary">Оновити</button>
                         </form>
                     </td>
                     <td class="fw-bold">{{ item.total_price }} грн</td>
@@ -42,14 +42,14 @@
     </table>
 
     <div class="d-flex justify-content-between align-items-center mt-4">
-        <h4>Итого: <span>{{ cart.get_total_price }} грн</span></h4>
+        <h4>Разом: <span>{{ cart.get_total_price }} грн</span></h4>
         <div>
-            <a href="{% url 'menu' %}" class="btn btn-outline-secondary me-2">Продолжить выбор</a>
-            <a href="{% url 'order_create' %}" class="btn btn-primary">Оформить заказ</a>
+            <a href="{% url 'menu' %}" class="btn btn-outline-secondary me-2">Продовжити вибір</a>
+            <a href="{% url 'order_create' %}" class="btn btn-primary">Оформити замовлення</a>
         </div>
     </div>
 {% else %}
-    <p class="text-muted">Ваша корзина пуста.</p>
-    <a href="{% url 'menu' %}" class="btn btn-primary">Перейти в меню</a>
+    <p class="text-muted">Ваш кошик порожній.</p>
+    <a href="{% url 'menu' %}" class="btn btn-primary">Перейти до меню</a>
 {% endif %}
 {% endblock %}

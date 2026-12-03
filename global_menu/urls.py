@@ -1,9 +1,28 @@
 from django.urls import path
 from django.views.generic import TemplateView
 from . import views
+from django.contrib.auth.views import LoginView, LogoutView
+
 
 urlpatterns = [
     path('', views.HomeView.as_view(), name='home'),
+
+    # Сторінка входу для звичайних користувачів сайту.
+    path(
+        'login/',
+        LoginView.as_view(template_name='restaurant/login.html'),
+        name='login'
+    ),
+
+    # Вихід з акаунта.
+    # LogoutView у сучасному Django очікує POST-запит,
+    # тому в шаблоні краще робити logout через маленьку форму.
+    path(
+        'logout/',
+        LogoutView.as_view(),
+        name='logout'
+    ),
+
     path('menu/', views.MenuListView.as_view(), name='menu'),
     path('menu/<slug:slug>/', views.DishDetailView.as_view(), name='dish_detail'),
 
