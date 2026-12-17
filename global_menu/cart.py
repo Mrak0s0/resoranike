@@ -45,7 +45,9 @@ class Cart:
         return sum(Decimal(item['price']) * item['quantity'] for item in self.cart.values())
 
     def clear(self):
-        del self.session['cart']
+        # pop безпечніший за del:
+        # якщо ключа немає, помилки не буде.
+        self.session.pop('cart', None)
         self.save()
 
     def save(self):

@@ -121,3 +121,11 @@ LOGOUT_REDIRECT_URL = 'home'
 
 LOGIN_REDIRECT_URL = 'home'
 LOGOUT_REDIRECT_URL = 'home'
+
+# URL-префікс для завантажених користувачем файлів.
+# Наприклад: /media/dishes/pizza.jpg
+MEDIA_URL = '/media/'
+
+# Папка на диску, куди Django буде зберігати завантажені файли.
+MEDIA_ROOT = BASE_DIR / 'media'
+

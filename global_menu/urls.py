@@ -36,4 +36,6 @@ urlpatterns = [
 
     path('review/add/', views.ReviewCreateView.as_view(), name='review_add'),
     path('profile/', views.ProfileView.as_view(), name='profile'),
+    path('register/', views.RegisterView.as_view(), name='register'),
+
 ]

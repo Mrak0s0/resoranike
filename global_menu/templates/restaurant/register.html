@@ -1,0 +1,21 @@
+{% extends 'restaurant/base.html' %}
+
+{% block title %}Реэстрація - Ресторан{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Реэстрація</h1>
+
+<form method="post" class="card card-body" style="max-width: 420px;">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit" class="btn btn-primary">
+        Зареєструвався
+    </button>
+</form>
+
+<p class="mt-3 text-muted">
+    Вже є аккаунт?
+    <a href="{% url 'login' %}">Увійти</a>
+</p>
+{% endblock %}
