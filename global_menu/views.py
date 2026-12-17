@@ -119,7 +119,7 @@ class CartRemoveView(View):
         return redirect('cart_detail')
 
 
-class OrderCreateView(CreateView):
+class OrderCreateView(LoginRequiredMixin ,CreateView):
     model = Order
     form_class = OrderForm
     template_name = 'restaurant/order_create.html'

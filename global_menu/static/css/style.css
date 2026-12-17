@@ -1,0 +1,160 @@
+:root {
+    --bg-main: #0d0e11;
+    --bg-card: #15171c;
+    --bg-elevated: #1c1f26;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --accent-gold: #d4a359;
+    --accent-gold-hover: #e2b570;
+    --text-primary: #f1efe9;
+    --text-muted: #989ba4;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+h1, h2, h3, .navbar-brand {
+    font-family: 'Playfair Display', Georgia, serif;
+    letter-spacing: 0.02em;
+}
+
+/* Навигация */
+.navbar {
+    background-color: rgba(13, 14, 17, 0.88) !important;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 0.9rem 0;
+}
+.navbar-brand {
+    font-size: 1.5rem;
+    color: var(--accent-gold) !important;
+}
+.nav-link {
+    color: var(--text-muted) !important;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+.nav-link:hover {
+    color: var(--text-primary) !important;
+}
+
+/* Карточки и блоки (перебиваем bg-light из старых шаблонов) */
+.card, .bg-light {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 14px;
+    color: var(--text-primary) !important;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover {
+    border-color: rgba(212, 163, 89, 0.35) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+.card-header {
+    background-color: var(--bg-elevated) !important;
+    border-bottom: 1px solid var(--border-subtle) !important;
+    border-radius: 14px 14px 0 0 !important;
+}
+
+/* Кнопки */
+.btn-primary, .btn-success {
+    background-color: var(--accent-gold);
+    border-color: var(--accent-gold);
+    color: #111215;
+    font-weight: 600;
+}
+.btn-primary:hover, .btn-success:hover {
+    background-color: var(--accent-gold-hover);
+    border-color: var(--accent-gold-hover);
+    color: #0d0e11;
+}
+.btn-outline-primary, .btn-outline-warning {
+    color: var(--accent-gold);
+    border-color: rgba(212, 163, 89, 0.5);
+}
+.btn-outline-primary:hover, .btn-outline-warning:hover {
+    background-color: var(--accent-gold);
+    border-color: var(--accent-gold);
+    color: #111215;
+}
+.btn-dark {
+    background-color: var(--accent-gold);
+    border-color: var(--accent-gold);
+    color: #111215;
+    font-weight: 600;
+}
+.btn-outline-dark, .btn-outline-secondary {
+    color: var(--text-muted);
+    border-color: var(--border-subtle);
+}
+.btn-outline-dark:hover, .btn-outline-secondary:hover {
+    background-color: var(--bg-elevated);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: var(--text-primary);
+}
+
+/* Формы (для {{ form.as_p }}) */
+form p {
+    margin-bottom: 1rem;
+}
+form p label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+input[type="time"],
+select,
+textarea {
+    width: 100%;
+    background-color: var(--bg-elevated) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 8px;
+    padding: 0.55rem 0.85rem;
+    color: var(--text-primary) !important;
+    outline: none;
+    transition: border-color 0.2s;
+}
+input:focus, select:focus, textarea:focus {
+    border-color: var(--accent-gold) !important;
+    box-shadow: 0 0 0 3px rgba(212, 163, 89, 0.15);
+}
+/* Чтобы инпуты количества в карточках меню не растягивались на 100% */
+.d-flex input[type="number"] {
+    width: 68px;
+    padding: 0.3rem 0.5rem;
+}
+
+/* Таблицы (корзина) */
+.table {
+    --bs-table-bg: var(--bg-card);
+    --bs-table-color: var(--text-primary);
+    --bs-table-border-color: var(--border-subtle);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Мелкие акценты */
+.text-primary { color: var(--accent-gold) !important; }
+.text-dark { color: var(--text-primary) !important; }
+.text-muted { color: var(--text-muted) !important; }
+.list-group-item {
+    border-color: var(--border-subtle) !important;
+    color: var(--text-primary) !important;
+}
+footer {
+    margin-top: auto;
+    border-top: 1px solid var(--border-subtle);
+    color: var(--text-muted);
+    font-size: 0.875rem;
+}
